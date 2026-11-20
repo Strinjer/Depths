@@ -1,0 +1,9 @@
+{
+    "id": "StrinjesMod",
+    "name": "Strinjer's Mod",
+    "author": ["Strinjer"],
+    "description": "A mod",
+    "prefix": "strnjr",
+    "main_file": "main.lua",
+    "version": "0.0.1"
+}
