@@ -139,6 +139,53 @@ return {
                     "card or joker",
                 }
             }
+        },
+        Other = {
+            strnjr_blue_seal = {
+                name = "Blue Seal",
+                text = {
+                    "Creates the {C:planet}Planet{} card",
+                    "for final played {C:attention}poker hand{}",
+                    "of round",
+                    "{C:inactive}(Must have room)",
+                },
+            },
+            strnjr_infinity_sticker_seal = {
+                name = "Infinity Seal",
+                text = {
+                    "Can't be sold",
+                    "or destroyed",
+                },
+            },
+            strnjr_infinity_seal = {
+                name = "Infinity Seal",
+                text = {
+                    "Can't be sold,",
+                    "destroyed, or overwritten",
+                },
+            },
+            strnjr_gold_seal = {
+                name = "Gold Seal",
+                text = {
+                    "Earn {C:money}$#1#{} when this",
+                    "joker is triggered",
+                },
+            },
+            strnjr_purple_seal = {
+                name = "Purple Seal",
+                text = {
+                    "Creates a {C:tarot}Tarot{} card",
+                    "when {C:attention}sold",
+                    "{C:inactive}(Must have room)",
+                },
+            },
+            strnjr_red_seal = {
+                name = "Red Seal",
+                text = {
+                    "Retrigger this",
+                    "joker {C:attention}#1#{} time",
+                },
+            },
         }
     }
 }

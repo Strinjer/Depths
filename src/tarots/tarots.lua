@@ -1,0 +1,42 @@
+SMODS.Consumable:take_ownership('hanged_man', {
+    can_use = function(self, card)
+        local highlighted = G.hand and G.hand.highlighted or {}
+
+        if #highlighted < 1 or #highlighted > 2 then
+            return false
+        end
+
+        for _, target in ipairs(highlighted) do
+            if target.seal == 'strnjr_infinity' then
+                return false
+            end
+        end
+
+        return true
+    end,
+})
+
+SMODS.Consumable:take_ownership('death', {
+    can_use = function(self, card)
+        local highlighted = G.hand and G.hand.highlighted or {}
+        if #highlighted ~= 2 then
+            return false
+        end
+
+        local first_index, second_index
+        for i, hand_card in ipairs(G.hand.cards) do
+            if hand_card == highlighted[1] then
+                first_index = i
+            elseif hand_card == highlighted[2] then
+                second_index = i
+            end
+        end
+
+        if not first_index or not second_index then
+            return false
+        end
+
+        local left_card = first_index < second_index and highlighted[1] or highlighted[2]
+        return left_card.seal ~= 'strnjr_infinity'
+    end,
+})

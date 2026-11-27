@@ -1,0 +1,34 @@
+[manifest]
+version = "1.0.0"
+priority = 0
+
+[[patches]]
+[patches.pattern]
+target = "card.lua"
+pattern = "if self.ability.name == 'Sixth Sense' and #context.full_hand == 1 and context.full_hand[1]:get_id() == 6 and G.GAME.current_round.hands_played == 0 then"
+position = "before"
+match_indent = true
+payload = '''
+if self.ability.name == 'Sixth Sense'
+    and context.full_hand
+    and #context.full_hand == 1
+    and context.full_hand[1]:get_id() == 6
+    and G.GAME.current_round.hands_played == 0
+    and SMODS.is_eternal(context.full_hand[1], self)
+then
+    card_eval_status_text(context.full_hand[1], 'extra', nil, nil, nil, {
+        message = localize('k_nope_ex'),
+        colour = G.C.RED,
+    })
+end
+'''
+
+[[patches]]
+[patches.pattern]
+target = "card.lua"
+pattern = "if self.ability.name == 'Sixth Sense' and #context.full_hand == 1 and context.full_hand[1]:get_id() == 6 and G.GAME.current_round.hands_played == 0 then"
+position = "at"
+match_indent = true
+payload = '''
+if self.ability.name == 'Sixth Sense' and context.full_hand and #context.full_hand == 1 and context.full_hand[1]:get_id() == 6 and G.GAME.current_round.hands_played == 0 and not SMODS.is_eternal(context.full_hand[1], self) then
+'''

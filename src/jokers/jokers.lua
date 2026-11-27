@@ -34,7 +34,6 @@ SMODS.Joker {
     key = "cake",
     atlas = 'cake',
     blueprint_compat = true,
-    eternal_compat = false,
     rarity = 2,
     cost = 6,
     pos = { x = 0, y = 0 },
@@ -147,3 +146,69 @@ SMODS.Joker {
         return G.GAME.pool_flags.strnjr_double_or_nothing_extinct
     end
 }
+
+SMODS.Joker:take_ownership('trading', {
+    calculate = function(self, card, context)
+        if context.discard
+            and not context.blueprint
+            and not context.retrigger_joker
+            and G.GAME.current_round.discards_used <= 0
+            and context.full_hand
+            and #context.full_hand == 1
+        then
+            local discarded = context.other_card or context.full_hand[1]
+
+            if SMODS.is_eternal(discarded, card) then
+                return {
+                    message = localize('k_nope_ex'),
+                    colour = G.C.RED,
+                    message_card = discarded
+                }
+            end
+
+            return {
+                dollars = card.ability.extra,
+                remove = true,
+                delay = 0.45
+            }
+        end
+    end,
+})
+
+SMODS.Joker:take_ownership('sixth_sense', {
+    calculate = function(self, card, context)
+        if context.destroy_card and not context.blueprint then
+            if #context.full_hand == 1 and context.destroy_card == context.full_hand[1] and context.full_hand[1]:get_id() == 6 and G.GAME.current_round.hands_played == 0 then
+                local played = context.other_card or context.full_hand[1]
+                if not SMODS.is_eternal(played, card) then
+                    if #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
+                        G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
+                        G.E_MANAGER:add_event(Event({
+                            func = (function()
+                                SMODS.add_card {
+                                    set = 'Spectral',
+                                    key_append = 'vremade_sixth_sense'
+                                }
+                                G.GAME.consumeable_buffer = 0
+                                return true
+                            end)
+                        }))
+                        return {
+                            message = localize('k_plus_spectral'),
+                            colour = G.C.SECONDARY_SET.Spectral,
+                            remove = true
+                        }
+                    end
+                    return {
+                        remove = true
+                    }
+                end
+                return {
+                    message = localize('k_nope_ex'),
+                    colour = G.C.RED,
+                    message_card = played
+                }
+            end
+        end
+    end
+})
