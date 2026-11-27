@@ -287,6 +287,7 @@ SMODS.Consumable:take_ownership('immolate',
 
         SMODS.destroy_cards(destroyed)
         ease_dollars(20)
-    end,
+    end
+    },
     true
-})
+)

@@ -13,8 +13,10 @@ SMODS.Consumable:take_ownership('hanged_man', {
         end
 
         return true
-    end,
-})
+    end
+    },
+    true
+)
 
 SMODS.Consumable:take_ownership('death', {
     can_use = function(self, card)
@@ -38,5 +40,7 @@ SMODS.Consumable:take_ownership('death', {
 
         local left_card = first_index < second_index and highlighted[1] or highlighted[2]
         return left_card.seal ~= 'strnjr_infinity'
-    end,
-})
+    end
+    },
+    true
+)
