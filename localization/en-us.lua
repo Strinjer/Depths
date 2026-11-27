@@ -1,0 +1,144 @@
+return {
+    misc = {
+        dictionary = {
+            strnjr_sacrificed = "Sacrificed!"
+        }
+    },
+    descriptions = {
+        Joker = {
+            j_strnjr_joker1 = {
+                name = 'joker1',
+                text = {
+                    '{C:chips}+#1#{} chips'
+                }
+            },
+            j_strnjr_cake = {
+                name = "Cake",
+                text = {
+                    "{X:mult,C:white} X#1# {} Mult,",
+                    "loses {X:mult,C:white} X#2# {} Mult",
+                    "when {C:attention}Ace{} is scored",
+                    "Amount lost doubles each time"
+                }
+            },
+            j_strnjr_double_or_nothing = {
+                name = "Disciple",
+                text = {
+                    "{C:mult}+#4#{} Mult and",
+                    "{C:green}#2# in #3#{} chance this",
+                    "card is sacrificed each",
+                    "time any {C:attention}Consumable{} is used",
+                    "{C:inactive}(Currently {C:mult}+#1#{C:inactive} Mult)",
+                }
+            },
+            j_strnjr_jackpot = {
+                name = "Deity",
+                text = {
+                    "{X:mult,C:white} X#1#e#2# {} Mult",
+                    "Exponent is equal to total",
+                    "{C:mult}Mult{} given by Disciples",
+                },
+            }
+        },
+        Voucher = {
+            v_strnjr_snowball = {
+                name = "Snowball",
+                text = {
+                    "{C:attention}+#1#{} voucher slot",
+                    "available in shop",
+                },
+            },
+            v_strnjr_butterfly_effect = {
+                name = "Butterfly Effect",
+                text = {
+                    "{C:attention}+#1#{} voucher slot",
+                    "available in shop",
+                },
+            },
+            v_strnjr_showstopper = {
+                name = "Showstopper",
+                text = {
+                    "{C:attention}Joker{}, {C:tarot}Tarot{}, {C:planet}Planet{},",
+                    "and {C:spectral}Spectral{} cards may",
+                    "appear multiple times",
+                },
+            },
+            v_strnjr_cinema = {
+                name = "Cinema",
+                text = {
+                    "{C:voucher}Vouchers",
+                    "may appear multiple times",
+                },
+            },
+            v_seed_money = {
+                name = "Seed Money",
+                text = {
+                    "Raise the cap on",
+                    "interest earned in",
+                    "each round by {C:money}$#1#{}",
+                },
+            },
+            v_money_tree = {
+                name = "Money Tree",
+                text = {
+                    "Raise the cap on",
+                    "interest earned in",
+                    "each round by {C:money}$#1#{}",
+                },
+            },
+            v_clearance_sale = {
+                name = "Clearance Sale",
+                text = {
+                    "Reduce cost of cards",
+                    "and packs by {C:attention}#1#%{}",
+                },
+            },
+            v_liquidation = {
+                name = "Liquidation",
+                text = {
+                    "Reduce cost of cards",
+                    "and packs by {C:attention}#1#%{}",
+                },
+                unlock = {
+                    "Redeem at least",
+                    "{C:attention}#1#{C:voucher} Voucher{} cards",
+                    "in one run",
+                },
+            }
+        },
+        Spectral = {
+            c_deja_vu = {
+                name = "Deja Vu",
+                text = {
+                    "Add a {C:red}Red Seal{}",
+                    "to {C:attention}1{} selected",
+                    "card or joker",
+                },
+            },
+            c_medium = {
+                name = "Medium",
+                text = {
+                    "Add a {C:purple}Purple Seal{}",
+                    "to {C:attention}1{} selected",
+                    "card or joker",
+                },
+            },
+            c_talisman = {
+                name = "Talisman",
+                text = {
+                    "Add a {C:attention}Gold Seal{}",
+                    "to {C:attention}#1#{} selected",
+                    "card or joker",
+                },
+            },
+            c_trance = {
+                name = "Trance",
+                text = {
+                    "Add a {C:blue}Blue Seal{}",
+                    "to {C:attention}1{} selected",
+                    "card or joker",
+                }
+            }
+        }
+    }
+}
