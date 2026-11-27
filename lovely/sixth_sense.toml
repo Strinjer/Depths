@@ -5,7 +5,7 @@ priority = 0
 [[patches]]
 [patches.pattern]
 target = "card.lua"
-pattern = "if self.ability.name == 'Sixth Sense' and #context.full_hand == 1 and context.full_hand[1]:get_id() == 6 and G.GAME.current_round.hands_played == 0 then"
+pattern = "if self.ability.name == 'Sixth Sense' and #context.full_hand == 1 and context.full_hand[1]:get_id() == 6 and not context.full_hand[1].sixth_sense and context.full_hand[1].seal == 'strnjr_infinity' then"
 position = "before"
 match_indent = true
 payload = '''
@@ -26,9 +26,9 @@ end
 [[patches]]
 [patches.pattern]
 target = "card.lua"
-pattern = "if self.ability.name == 'Sixth Sense' and #context.full_hand == 1 and context.full_hand[1]:get_id() == 6 and G.GAME.current_round.hands_played == 0 then"
+pattern = "if self.ability.name == 'Sixth Sense' and #context.full_hand == 1 and context.full_hand[1]:get_id() == 6 and not context.full_hand[1].sixth_sense and G.GAME.current_round.hands_played == 0 then"
 position = "at"
 match_indent = true
 payload = '''
-if self.ability.name == 'Sixth Sense' and context.full_hand and #context.full_hand == 1 and context.full_hand[1]:get_id() == 6 and G.GAME.current_round.hands_played == 0 and not SMODS.is_eternal(context.full_hand[1], self) then
+if self.ability.name == 'Sixth Sense' and context.full_hand and #context.full_hand == 1 and context.full_hand[1]:get_id() == 6 and G.GAME.current_round.hands_played == 0 and context.full_hand[1].seal ~= 'strnjr_infinity' then
 '''
