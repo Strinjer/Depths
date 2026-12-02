@@ -77,6 +77,11 @@ for _, file in ipairs(enhancements_src) do
     assert(SMODS.load_file("src/enhancements/" .. file))()
 end
 
+local rarities_src = SMODS.NFS.getDirectoryItems(SMODS.current_mod.path .. "src/rarities")
+for _, file in ipairs(rarities_src) do
+    assert(SMODS.load_file("src/rarities/" .. file))()
+end
+
 SMODS.current_mod.optional_features = function()
     return {
         retrigger_joker = true,
