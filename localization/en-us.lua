@@ -66,8 +66,8 @@ return {
             v_strnjr_cinema = {
                 name = "Cinema",
                 text = {
-                    "{C:voucher}Vouchers",
-                    "may appear multiple times",
+                    "{C:voucher}Vouchers may appear",
+                    "multiple times",
                 },
             },
             v_seed_money = {
@@ -107,6 +107,22 @@ return {
             }
         },
         Spectral = {
+            c_strnjr_constance = {
+                name = "Constance",
+                text = {
+                    "Add an {C:C75985}Infinity Seal{}",
+                    "to {C:attention}1{} selected",
+                    "card or joker",
+                }
+            },
+            c_strnjr_whetstone = {
+                name = "Whetstone",
+                text = {
+                    "Remove {C:attention}edition{} from",
+                    "{C:attention}1{} selected",
+                    "card or joker",
+                }
+            },
             c_deja_vu = {
                 name = "Deja Vu",
                 text = {
@@ -137,6 +153,28 @@ return {
                     "Add a {C:blue}Blue Seal{}",
                     "to {C:attention}1{} selected",
                     "card or joker",
+                }
+            }
+        },
+        Tarot = {
+            c_strnjr_lattice = {
+                name = "Lattice",
+                text = {
+                    "Enhances {C:attention}#1#{} selected",
+                    "card into a",
+                    "{C:attention}#2# card",
+                }
+            }
+        },
+        Enhanced = {
+            m_strnjr_crystal = {
+                name = "Crystal",
+                text = {
+                    "{X:mult,C:white} X#1# {} Mult,",
+                    "multiplied by {X:mult,C:white} #2#",
+                    "when triggered",
+                    "{C:green}#3# in #4#{} chance card is",
+                    "destroyed when triggered",
                 }
             }
         },
@@ -183,7 +221,7 @@ return {
                 name = "Red Seal",
                 text = {
                     "Retrigger this",
-                    "joker {C:attention}#1#{} time",
+                    "joker {C:attention}1{} time",
                 },
             },
         }

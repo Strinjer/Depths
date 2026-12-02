@@ -1,3 +1,14 @@
+SMODS.Consumable {
+    key = 'lattice',
+    set = 'Tarot',
+    pos = { x = 8, y = 0 },
+    config = { max_highlighted = 1, mod_conv = 'm_strnjr_crystal' },
+    loc_vars = function(self, info_queue, card)
+        info_queue[#info_queue + 1] = G.P_CENTERS[card.ability.mod_conv]
+        return { vars = { card.ability.max_highlighted, localize { type = 'name_text', set = 'Enhanced', key = card.ability.mod_conv } } }
+    end,
+}
+
 SMODS.Consumable:take_ownership('hanged_man', {
     can_use = function(self, card)
         local highlighted = G.hand and G.hand.highlighted or {}

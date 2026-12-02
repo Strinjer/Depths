@@ -1,15 +1,15 @@
 SMODS.Atlas {
     key = 'stickers',
-    path = 'Stickers.png',
-    px = 20,
-    py = 20
+    path = 'stickers.png',
+    px = 71,
+    py = 95
 }
 
 SMODS.Atlas {
     key = 'seals',
-    path = 'InfinitySeal.png',
-    px = 28,
-    py = 28
+    path = 'infinity_seal.png',
+    px = 71,
+    py = 95
 }
 
 SMODS.Atlas {
@@ -20,36 +20,29 @@ SMODS.Atlas {
 }
 
 SMODS.Atlas {
-    key = 'TEST_VOUCHER',
-    path = 'TEST_VOUCHER.png',
+    key = 'vouchers',
+    path = 'vouchers.png',
     px = 71,
     py = 95
 }
 
 SMODS.Atlas {
-    key = 'cake',
-    path = 'Cake.png',
+    key = 'jokers',
+    path = 'jokers.png',
     px = 71,
     py = 95
 }
 
 SMODS.Atlas {
-    key = 'showstopper',
-    path = 'Showstopper.png',
+    key = 'enhancements',
+    path = 'crystal_take2.png',
     px = 71,
     py = 95
 }
 
 SMODS.Atlas {
-    key = 'snowball',
-    path = 'Snowball.png',
-    px = 71,
-    py = 95
-}
-
-SMODS.Atlas {
-    key = 'cinema',
-    path = 'Cinema.png',
+    key = 'spectrals',
+    path = 'spectrals.png',
     px = 71,
     py = 95
 }
@@ -77,6 +70,11 @@ end
 local tarots_src = SMODS.NFS.getDirectoryItems(SMODS.current_mod.path .. "src/tarots")
 for _, file in ipairs(tarots_src) do
     assert(SMODS.load_file("src/tarots/" .. file))()
+end
+
+local enhancements_src = SMODS.NFS.getDirectoryItems(SMODS.current_mod.path .. "src/enhancements")
+for _, file in ipairs(enhancements_src) do
+    assert(SMODS.load_file("src/enhancements/" .. file))()
 end
 
 SMODS.current_mod.optional_features = function()

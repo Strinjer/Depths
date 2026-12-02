@@ -2,8 +2,8 @@
 
 SMODS.Voucher {
     key = 'snowball',
-    atlas = 'snowball',
-    pos = { x = 0, y = 0 },
+    atlas = 'vouchers',
+    pos = { x = 2, y = 0 },
     config = { extra = { shop_size = 1 } },
 
     loc_vars = function(self, info_queue, card)
@@ -33,8 +33,8 @@ SMODS.Voucher {
 
 SMODS.Voucher {
     key = 'butterfly_effect',
-    atlas = 'TEST_VOUCHER',
-    pos = { x = 0, y = 0 },
+    atlas = 'vouchers',
+    pos = { x = 3, y = 0 },
     config = { extra = { shop_size = 1 } },
     requires = {'v_strnjr_snowball'},
     loc_vars = function(self, info_queue, card)
@@ -64,7 +64,7 @@ SMODS.Voucher {
 
 SMODS.Voucher {
     key = 'showstopper',
-    atlas = 'showstopper',
+    atlas = 'vouchers',
     pos = { x = 0, y = 0},
 }
 
@@ -87,8 +87,8 @@ end
 
 SMODS.Voucher {
     key = 'cinema',
-    atlas = 'cinema',
-    pos = { x = 0, y = 0},
+    atlas = 'vouchers',
+    pos = { x = 1, y = 0},
     requires = {'v_strnjr_showstopper'},
 }
 

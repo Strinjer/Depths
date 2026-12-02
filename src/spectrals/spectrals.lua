@@ -26,13 +26,26 @@ local function can_apply_seal_to_selected_target()
     return target ~= nil and not infinite[target.seal]
 end
 
+local function can_remove_edition()
+    local target = get_selected_target()
+    return target ~= nil and target.edition ~= nil
+end
+
 SMODS.Consumable {
     key = 'constance',
     set = 'Spectral',
-    pos = { x = 1, y = 5 },
+    atlas = 'spectrals',
+    pos = { x = 0, y = 0 },
     config = { extra = { seal = 'strnjr_infinity', sticker = "strnjr_infinity_sticker" }, max_highlighted = 1 },
     loc_vars = function(self, info_queue, card)
-        info_queue[#info_queue + 1] = G.P_SEALS[card.ability.extra.seal]
+        local regular_seal = G.P_SEALS[card.ability.extra.seal]
+        local sticker_seal = G.P_SEALS[card.ability.extra.sticker]
+        if regular_seal then
+            info_queue[#info_queue + 1] = regular_seal
+        end
+        if sticker_seal then
+            info_queue[#info_queue + 1] = sticker_seal
+        end 
         return { vars = { card.ability.max_highlighted } }
     end,
     can_use = function(self, card)
@@ -72,6 +85,21 @@ SMODS.Consumable {
     end
 }
 
+SMODS.Consumable {
+    key = 'whetstone',
+    set = 'Spectral',
+    atlas = 'spectrals',
+    pos = { x = 1, y = 0 },
+    can_use = function(self, card)
+        return can_remove_edition()
+    end,
+    use = function(self, card, area, copier)
+        local target = get_selected_target()
+        if not target then return end
+        target:set_edition(nil, true)
+    end
+}
+
 SMODS.Consumable:take_ownership('deja_vu',
     {
     key = 'deja_vu',
@@ -79,7 +107,14 @@ SMODS.Consumable:take_ownership('deja_vu',
     pos = { x = 1, y = 5 },
     config = { extra = { seal = 'Red', sticker = "strnjr_red" }, max_highlighted = 1 },
     loc_vars = function(self, info_queue, card)
-        info_queue[#info_queue + 1] = G.P_SEALS[card.ability.extra.seal]
+        local regular_seal = G.P_SEALS[card.ability.extra.seal]
+        local sticker_seal = G.P_SEALS[card.ability.extra.sticker]
+        if regular_seal then
+            info_queue[#info_queue + 1] = regular_seal
+        end
+        if sticker_seal then
+            info_queue[#info_queue + 1] = sticker_seal
+        end
         return { vars = { card.ability.max_highlighted } }
     end,
     can_use = function(self, card)
@@ -128,7 +163,14 @@ SMODS.Consumable:take_ownership('talisman',
     pos = { x = 3, y = 4 },
     config = { extra = { seal = 'Gold', sticker = 'strnjr_gold' }, max_highlighted = 1 },
     loc_vars = function(self, info_queue, card)
-        info_queue[#info_queue + 1] = G.P_SEALS[card.ability.extra.seal]
+        local regular_seal = G.P_SEALS[card.ability.extra.seal]
+        local sticker_seal = G.P_SEALS[card.ability.extra.sticker]
+        if regular_seal then
+            info_queue[#info_queue + 1] = regular_seal
+        end
+        if sticker_seal then
+            info_queue[#info_queue + 1] = sticker_seal
+        end
         return { vars = { card.ability.max_highlighted } }
     end,
     can_use = function(self, card)
@@ -177,7 +219,14 @@ SMODS.Consumable:take_ownership('trance',
     pos = { x = 3, y = 5 },
     config = { extra = { seal = 'Blue', sticker = 'strnjr_blue' }, max_highlighted = 1 },
     loc_vars = function(self, info_queue, card)
-        info_queue[#info_queue + 1] = G.P_SEALS[card.ability.extra.seal]
+        local regular_seal = G.P_SEALS[card.ability.extra.seal]
+        local sticker_seal = G.P_SEALS[card.ability.extra.sticker]
+        if regular_seal then
+            info_queue[#info_queue + 1] = regular_seal
+        end
+        if sticker_seal then
+            info_queue[#info_queue + 1] = sticker_seal
+        end
         return { vars = { card.ability.max_highlighted } }
     end,
     can_use = function(self, card)
@@ -226,7 +275,14 @@ SMODS.Consumable:take_ownership('medium',
     pos = { x = 4, y = 5 },
     config = { max_highlighted = 1, extra = { seal = 'Purple', sticker = 'strnjr_purple' } },
     loc_vars = function(self, info_queue, card)
-        info_queue[#info_queue + 1] = G.P_SEALS[card.ability.extra.seal]
+        local regular_seal = G.P_SEALS[card.ability.extra.seal]
+        local sticker_seal = G.P_SEALS[card.ability.extra.sticker]
+        if regular_seal then
+            info_queue[#info_queue + 1] = regular_seal
+        end
+        if sticker_seal then
+            info_queue[#info_queue + 1] = sticker_seal
+        end
         return { vars = { card.ability.max_highlighted } }
     end,
     can_use = function(self, card)

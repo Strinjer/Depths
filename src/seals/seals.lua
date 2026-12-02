@@ -1,20 +1,3 @@
-SMODS.Seal {
-    key = 'red',
-    atlas = 'stickers',
-    pos = { x = 0, y = 1 },
-    calculate = function(self, card, context)
-    if context.retrigger_joker_check
-        and card.area == G.jokers
-        and context.other_card == card
-        and not (context.other_context and context.other_context.retrigger_joker)
-    then
-        return {
-            repetitions = card.ability.seal.extra.retriggers,
-        }
-    end
-end
-}
-
 local old_calculate_seal = Card.calculate_seal
 
 function Card:calculate_seal(context)
@@ -31,9 +14,67 @@ function Card:calculate_seal(context)
 end
 
 SMODS.Seal {
+    key = 'infinity',
+    atlas = 'seals',
+    pos = { x = 0, y = 0 },
+    loc_txt = {
+        label = 'Infinity Seal',
+    },
+    badge_colour = HEX('C75985'),
+    text_colour = G.C.WHITE,
+    calculate = function(self, card, context)
+        if context.check_eternal and context.other_card == card and card.seal == 'strnjr_infinity' then
+        return { no_destroy = { override_compat = true } }
+        end
+    end,
+    draw = function(self, card, layer)
+        if layer ~= 'card' and layer ~= 'both' then return end
+
+        local sprite = G.shared_seals[card.seal]
+        if not sprite then return end
+
+        sprite.role.draw_major = card
+        sprite.T.x = card.T.x - card.T.w * 0.40
+        sprite.T.y = card.T.y - card.T.h * 0.34
+
+        sprite:draw_shader(
+            'dissolve',
+            nil,
+            nil,
+            nil,
+            card.children.center
+        )
+    end
+}
+
+SMODS.Seal {
+    key = 'red',
+    atlas = 'stickers',
+    pos = { x = 0, y = 0 },
+    loc_txt = {
+        label = 'Red Seal',
+    },
+    badge_colour = G.C.RED,
+    calculate = function(self, card, context)
+    if context.retrigger_joker_check
+        and card.area == G.jokers
+        and context.other_card == card
+        and not (context.other_context and context.other_context.retrigger_joker)
+    then
+        return {
+            repetitions = card.ability.seal.extra.retriggers,
+        }
+    end
+end
+}
+
+SMODS.Seal {
     key = 'blue',
     atlas = 'stickers',
-    pos = { x = 1, y = 2 },
+    pos = { x = 2, y = 0 },
+    loc_txt = {
+        label = 'Blue Seal',
+    },
     badge_colour = G.C.BLUE,
     calculate = function(self, card, context)
         if context.end_of_round and context.main_eval and card.area == G.jokers and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
@@ -65,8 +106,11 @@ SMODS.Seal {
 SMODS.Seal {
     key = 'gold',
     atlas = 'stickers',
-    pos = { x = 1, y = 1 },
+    pos = { x = 3, y = 0 },
     config = { extra = { money = 3 } },
+    loc_txt = {
+        label = 'Gold Seal',
+    },
     badge_colour = G.C.GOLD,
     calculate = function(self, card, context)
         if context.post_trigger
@@ -79,16 +123,25 @@ SMODS.Seal {
             }
         end
     end,
-
     loc_vars = function(self, info_queue, card)
         return { vars = { self.config.extra.money } }
+    end,
+    draw = function(self, card, layer)
+        if (layer == 'card' or layer == 'both') and card.sprite_facing == 'front' then
+            G.shared_seals[card.seal].role.draw_major = card
+            G.shared_seals[card.seal]:draw_shader('dissolve', nil, nil, nil, card.children.center)
+            G.shared_seals[card.seal]:draw_shader('voucher', nil, card.ARGS.send_to_shader, nil, card.children.center)
+        end
     end
 }
 
 SMODS.Seal {
     key = 'purple',
     atlas = 'stickers',
-    pos = { x = 0, y = 2 },
+    pos = { x = 2, y = 0 },
+    loc_txt = {
+        label = 'Purple Seal',
+    },
     badge_colour = G.C.PURPLE,
     calculate = function(self, card, context)
         if context.selling_self and card.area == G.jokers and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
@@ -110,24 +163,14 @@ SMODS.Seal {
 SMODS.Seal {
     key = 'infinity_sticker',
     atlas = 'stickers',
-    pos = { x = 1, y = 0 },
-    badge_colour = G.C.DARK_EDITION,
-
+    pos = { x = 4, y = 0 },
+    loc_txt = {
+        label = 'Infinity Seal',
+    },
+    badge_colour = HEX('C75985'),
     calculate = function(self, card, context)
         if context.check_eternal and card.area == G.jokers and context.other_card == card then
             return { no_destroy = true }
-        end
-    end
-}
-
-SMODS.Seal {
-    key = 'infinity',
-    atlas = 'seals',
-    pos = { x = 0, y = 0 },
-    badge_colour = G.C.RED,
-    calculate = function(self, card, context)
-        if context.check_eternal and context.other_card == card and card.seal == 'strnjr_infinity' then
-        return { no_destroy = { override_compat = true } }
         end
     end
 }
