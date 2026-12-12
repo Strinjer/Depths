@@ -5,6 +5,18 @@ return {
         }
     },
     descriptions = {
+        Back = {
+            b_strnjr_deep = {
+                name = "Deep Deck",
+                text = {
+                    "Start run with",
+                    "{C:attention,T:v_strnjr_snowball}#1#{},",
+                    "{C:attention,T:v_strnjr_showstopper}#2#{},",
+                    "and {C:attention,T:v_strnjr_cinema}#3#",
+                    "Winning Ante is {C:red}NOT{} Ante 8",
+                },
+            },
+        },
         Joker = {
             j_strnjr_joker1 = {
                 name = 'joker1',
@@ -21,7 +33,7 @@ return {
                     "Amount lost doubles each time"
                 }
             },
-            j_strnjr_double_or_nothing = {
+            j_strnjr_disciple = {
                 name = "Disciple",
                 text = {
                     "{C:mult}+#4#{} Mult and",
@@ -31,13 +43,29 @@ return {
                     "{C:inactive}(Currently {C:mult}+#1#{C:inactive} Mult)",
                 }
             },
-            j_strnjr_jackpot = {
+            j_strnjr_deity = {
                 name = "Deity",
                 text = {
                     "{X:mult,C:white} X#1#e#2# {} Mult",
                     "Exponent is equal to total",
                     "{C:mult}Mult{} given by Disciples",
                 },
+            },
+            j_ramen = {
+                name = "Ramen",
+                text = {
+                    "{X:mult,C:white} X#1# {} Mult,",
+                    "loses {X:mult,C:white} X#2# {} Mult",
+                    "per {C:attention}card{} discarded",
+                }
+            },
+            j_popcorn = {
+                name = "Popcorn",
+                text = {
+                    "{C:mult}+#1#{} Mult",
+                    "{C:mult}-#2#{} Mult per",
+                    "round played",
+                }
             }
         },
         Voucher = {

@@ -13,6 +13,7 @@ function Card:calculate_seal(context)
     return old_calculate_seal(self, context)
 end
 
+-- Infinity Seal
 SMODS.Seal {
     key = 'infinity',
     atlas = 'seals',
@@ -47,6 +48,7 @@ SMODS.Seal {
     end
 }
 
+-- Red 'sticker' seal
 SMODS.Seal {
     key = 'red',
     atlas = 'stickers',
@@ -56,22 +58,26 @@ SMODS.Seal {
     },
     badge_colour = G.C.RED,
     calculate = function(self, card, context)
-    if context.retrigger_joker_check
-        and card.area == G.jokers
-        and context.other_card == card
-        and not (context.other_context and context.other_context.retrigger_joker)
-    then
-        return {
-            repetitions = card.ability.seal.extra.retriggers,
-        }
+        if context.retrigger_joker_check
+            and card.area == G.jokers
+            and context.other_card == card
+            and not (context.other_context and context.other_context.retrigger_joker)
+        then
+            return {
+                repetitions = card.ability.seal.extra.retriggers,
+            }
+        end
+    end,
+    in_pool = function(self, args)
+        return false
     end
-end
 }
 
+-- Blue 'sticker' seal
 SMODS.Seal {
     key = 'blue',
     atlas = 'stickers',
-    pos = { x = 2, y = 0 },
+    pos = { x = 1, y = 0 },
     loc_txt = {
         label = 'Blue Seal',
     },
@@ -100,9 +106,13 @@ SMODS.Seal {
             }))
             return { message = localize('k_plus_planet'), colour = G.C.SECONDARY_SET.Planet }
         end
+    end,
+    in_pool = function(self, args)
+        return false
     end
 }
 
+-- Gold 'sticker' seal
 SMODS.Seal {
     key = 'gold',
     atlas = 'stickers',
@@ -132,9 +142,13 @@ SMODS.Seal {
             G.shared_seals[card.seal]:draw_shader('dissolve', nil, nil, nil, card.children.center)
             G.shared_seals[card.seal]:draw_shader('voucher', nil, card.ARGS.send_to_shader, nil, card.children.center)
         end
+    end,
+    in_pool = function(self, args)
+        return false
     end
 }
 
+-- Purple 'sticker' seal
 SMODS.Seal {
     key = 'purple',
     atlas = 'stickers',
@@ -157,9 +171,13 @@ SMODS.Seal {
             }))
             return { message = localize('k_plus_tarot'), colour = G.C.PURPLE }
         end
+    end,
+    in_pool = function(self, args)
+        return false
     end
 }
 
+-- Infinity 'sticker' seal
 SMODS.Seal {
     key = 'infinity_sticker',
     atlas = 'stickers',
@@ -172,5 +190,8 @@ SMODS.Seal {
         if context.check_eternal and card.area == G.jokers and context.other_card == card then
             return { no_destroy = true }
         end
+    end,
+    in_pool = function(self, args)
+        return false
     end
 }

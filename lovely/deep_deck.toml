@@ -1,0 +1,43 @@
+[manifest]
+version = "1.0.0"
+priority = 0
+
+
+# Change win condition to require (current ante <= win ante) when win ante is negative
+
+[[patches]]
+[patches.pattern]
+target = "functions/state_events.lua"
+pattern = "if not G.GAME.won and G.GAME.round_resets.ante >= G.GAME.win_ante and G.GAME.blind_on_deck == 'Boss' then"
+position = "at"
+match_indent = true
+payload = '''
+if not G.GAME.won and G.GAME.blind_on_deck == 'Boss' and ((G.GAME.round_resets.ante <= G.GAME.win_ante and G.GAME.win_ante < 0) or (G.GAME.round_resets.ante >= G.GAME.win_ante and G.GAME.win_ante > 0)) then
+'''
+
+
+# Defeating boss blind gives -1 ante when current ante < 0
+
+[[patches]]
+[patches.pattern]
+target = "functions/state_events.lua"
+pattern = "delay(0.4); SMODS.ante_end = true; ease_ante(1); SMODS.ante_end = nil; delay(0.4); check_for_unlock({type = 'ante_up', ante = G.GAME.round_resets.ante + 1})"
+position = "at"
+match_indent = true
+payload = '''
+delay(0.4); SMODS.ante_end = true; ease_ante(G.GAME.round_resets.ante < 0 and -1 or 1); SMODS.ante_end = nil; delay(0.4); check_for_unlock({type = 'ante_up', ante = G.GAME.round_resets.ante + 1})
+'''
+
+
+# Change scoring requirements for negative antes (such that they mirror antes above 8)
+
+[[patches]]
+[patches.pattern]
+target = "functions/misc_functions.lua"
+pattern = "if ante < 1 then return 100 end"
+position = "at"
+match_indent = true
+payload = '''
+if ante < 0 then ante = 8 - ante end
+if ante == 0 then return 100 end
+'''

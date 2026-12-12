@@ -9,6 +9,7 @@ SMODS.Consumable {
     end,
 }
 
+-- Adjusted so that Hanged Man cannot be used on cards with an Infinity Seal
 SMODS.Consumable:take_ownership('hanged_man', {
     can_use = function(self, card)
         local highlighted = G.hand and G.hand.highlighted or {}
@@ -29,6 +30,7 @@ SMODS.Consumable:take_ownership('hanged_man', {
     true
 )
 
+-- Adjusted so that Death cannot convert a card with and Infinity Seal into another card 
 SMODS.Consumable:take_ownership('death', {
     can_use = function(self, card)
         local highlighted = G.hand and G.hand.highlighted or {}

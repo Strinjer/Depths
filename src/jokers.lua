@@ -72,24 +72,24 @@ SMODS.Joker {
 -- Disciple
 
 SMODS.Joker {
-    key = "double_or_nothing",
+    key = "disciple",
     atlas = 'jokers',
     blueprint_compat = true,
-    rarity = 1,
+    rarity = "strnjr_outlandish",
     cost = 5,
     pos = { x = 1, y = 0 },
     config = { extra = { odds = 10, mult_gain = 1, mult = 0 } },
     loc_vars = function(self, info_queue, card)
-        local numerator, denominator = SMODS.get_probability_vars(card, 1, card.ability.extra.odds, 'strnjr_double_or_nothing')
+        local numerator, denominator = SMODS.get_probability_vars(card, 1, card.ability.extra.odds, 'strnjr_disciple')
         return { vars = { card.ability.extra.mult, numerator, denominator, card.ability.extra.mult_gain } }
     end,
     calculate = function(self, card, context)
         if context.using_consumeable and not context.blueprint then
             card.ability.extra.mult = card.ability.extra.mult + card.ability.extra.mult_gain
-            if SMODS.pseudorandom_probability(card, 'strnjr_double_or_nothing', 1, card.ability.extra.odds) then
-                if card.seal ~= 'strnjr_infinity_sticker' and not SMODS.is_eternal(card) then
+            if SMODS.pseudorandom_probability(card, 'strnjr_disciple', 1, card.ability.extra.odds) then
+                if card.seal ~= 'strnjr_infinity_sticker' and not SMODS.is_eternal(card) and not (context.consumeable.config.center.key == "c_strnjr_constance" and G.jokers.highlighted[1] == card) then
                     SMODS.destroy_cards(card, nil, nil, true)
-                    G.GAME.pool_flags.strnjr_double_or_nothing_extinct = true
+                    G.GAME.pool_flags.strnjr_disciple_extinct = true
                     return {
                         message = localize('strnjr_sacrificed')
                     }
@@ -110,16 +110,16 @@ SMODS.Joker {
         end
     end,
     in_pool = function(self, args)
-        return not G.GAME.pool_flags.strnjr_double_or_nothing_extinct
+        return not G.GAME.pool_flags.strnjr_disciple_extinct
     end
 }
 
 -- Deity
 
-local function get_double_or_nothing_total_mult()
+local function get_disciple_total_mult()
     local total = 0
 
-    for _, disciple in ipairs(SMODS.find_card("j_strnjr_double_or_nothing")) do
+    for _, disciple in ipairs(SMODS.find_card("j_strnjr_disciple")) do
         total = total + (disciple.ability.extra.mult or 0)
     end
 
@@ -127,8 +127,8 @@ local function get_double_or_nothing_total_mult()
 end
 
 SMODS.Joker {
-    key = "jackpot",
-    atlas = 'TEST_JOKER',
+    key = "deity",
+    atlas = 'deity',
     blueprint_compat = true,
     eternal_compat = true,
     rarity = "strnjr_outlandish",
@@ -136,22 +136,25 @@ SMODS.Joker {
     pos = { x = 0, y = 0 },
     config = { extra = { Xmult = 3, exponent = 0 } },
     loc_vars = function(self, info_queue, card)
-        local exponent = get_double_or_nothing_total_mult()
+        local exponent = get_disciple_total_mult()
         card.ability.extra.exponent = exponent
         return { vars = { card.ability.extra.Xmult, exponent } }
     end,
     calculate = function(self, card, context)
         if context.joker_main then
-            local exponent = get_double_or_nothing_total_mult()
+            local exponent = get_disciple_total_mult()
             return {
                 xmult = card.ability.extra.Xmult * 10 ^ exponent
             }
         end
     end,
     in_pool = function(self, args)
-        return G.GAME.pool_flags.strnjr_double_or_nothing_extinct
+        return G.GAME.pool_flags.strnjr_disciple_extinct
     end
 }
+
+-- Crystal Joker
+
 
 SMODS.Joker:take_ownership('trading', {
     calculate = function(self, card, context)
@@ -249,6 +252,10 @@ SMODS.Joker:take_ownership('cavendish',
 SMODS.Joker:take_ownership('turtle_bean',
     {
     eternal_compat = true,
+    config = { extra = { h_size = 5, h_mod = 1 } },
+    loc_vars = function(self, info_queue, card)
+        return { vars = { card.ability.extra.h_size, card.ability.extra.h_mod } }
+    end,
     calculate = function(self, card, context)
         if context.end_of_round and context.game_over == false and context.main_eval and not context.blueprint then
             if card.seal ~= 'strnjr_infinity_sticker' and not SMODS.is_eternal(card) and card.ability.extra.h_size - card.ability.extra.h_mod <= 0 then
@@ -274,6 +281,10 @@ SMODS.Joker:take_ownership('turtle_bean',
 SMODS.Joker:take_ownership('selzer',
     {
     eternal_compat = true,
+    config = { extra = { h_size = 5, h_mod = 1 } },
+    loc_vars = function(self, info_queue, card)
+        return { vars = { card.ability.extra.h_size, card.ability.extra.h_mod } }
+    end,
     calculate = function(self, card, context)
         if context.repetition and context.cardarea == G.play then
             return {
@@ -332,6 +343,10 @@ SMODS.Joker:take_ownership('ice_cream',
 SMODS.Joker:take_ownership('popcorn',
     {
     eternal_compat = true,
+    config = { extra = { mult_loss = 4, mult = 20 } },
+    loc_vars = function(self, info_queue, card)
+        return { vars = { card.ability.extra.mult, card.ability.extra.mult_loss } }
+    end,
     calculate = function(self, card, context)
         if context.end_of_round and context.game_over == false and context.main_eval and not context.blueprint then
             if card.seal ~= 'strnjr_infinity_sticker' and not SMODS.is_eternal(card) and card.ability.extra.mult - card.ability.extra.mult_loss <= 0 then
@@ -361,6 +376,10 @@ SMODS.Joker:take_ownership('popcorn',
 SMODS.Joker:take_ownership('ramen',
     {
     eternal_compat = true,
+    config = { extra = { Xmult_loss = 0.01, Xmult = 2 } },
+    loc_vars = function(self, info_queue, card)
+        return { vars = { card.ability.extra.Xmult, card.ability.extra.Xmult_loss } }
+    end,
     calculate = function(self, card, context)
         if context.discard and not context.blueprint then
             if card.seal ~= 'strnjr_infinity_sticker' and not SMODS.is_eternal(card) and card.ability.extra.Xmult - card.ability.extra.Xmult_loss <= 1 then

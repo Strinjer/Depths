@@ -2,6 +2,9 @@
 version = "1.0.0"
 priority = 0
 
+
+# Disables Sixth Sense effect if played card has and Infinity Seal
+
 [[patches]]
 [patches.pattern]
 target = "card.lua"
