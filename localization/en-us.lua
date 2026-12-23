@@ -143,6 +143,14 @@ return {
                     "card or joker",
                 }
             },
+            c_strnjr_entanglement = {
+                name = "Entangled",
+                text = {
+                    "Add a {C:7FF9FD}Synchronicity Seal{}",
+                    "to {C:attention}1{} selected",
+                    "card or joker",
+                }
+            },
             c_strnjr_whetstone = {
                 name = "Whetstone",
                 text = {
@@ -250,6 +258,22 @@ return {
                 text = {
                     "Retrigger this",
                     "joker {C:attention}1{} time",
+                },
+            },
+            strnjr_synch_sticker_seal = {
+                name = "Synchronicity Seal",
+                text = {
+                    "Triggers all other cards",
+                    "with a {C:7FF9FD}Synchronicity Seal{}",
+                    "when triggered during scoring",
+                },
+            }, 
+            strnjr_synch_seal = {
+                name = "Synchronicity Seal",
+                text = {
+                    "Triggers all other cards",
+                    "with a {C:7FF9FD}Synchronicity Seal{}",
+                    "when triggered during scoring",
                 },
             },
         }

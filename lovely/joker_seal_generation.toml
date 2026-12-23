@@ -13,7 +13,7 @@ if area == G.shop_jokers then
     local ante = G.GAME.round_resets.ante
     local card_seed = 'shop_joker_seal'..ante..'_'..tostring(card.ID)
     if pseudorandom(pseudoseed(card_seed)) < 0.20 then
-        local seals = {'strnjr_red', 'strnjr_blue', 'strnjr_gold', 'strnjr_purple', 'strnjr_infinity_sticker'}
+        local seals = {'strnjr_red', 'strnjr_blue', 'strnjr_gold', 'strnjr_purple', 'strnjr_infinity_sticker', 'strnjr_synch_sticker'}
         local seal = pseudorandom_element(seals, pseudoseed(card_seed..'_type'))
         card:set_seal(seal, true, true)
     end

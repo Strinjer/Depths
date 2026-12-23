@@ -1,3 +1,5 @@
+-- Use criteria for seal-applying spectrals
+
 local function get_selected_target()
     local hand_highlighted = G.hand and G.hand.highlighted or {}
     local joker_highlighted = G.jokers and G.jokers.highlighted or {}
@@ -26,11 +28,8 @@ local function can_apply_seal_to_selected_target()
     return target ~= nil and not infinite[target.seal]
 end
 
-local function can_remove_edition()
-    local target = get_selected_target()
-    return target ~= nil and target.edition ~= nil
-end
 
+-- Constance
 SMODS.Consumable {
     key = 'constance',
     set = 'Spectral',
@@ -85,6 +84,13 @@ SMODS.Consumable {
     end
 }
 
+-- Use criteria for Whetstone
+local function can_remove_edition()
+    local target = get_selected_target()
+    return target ~= nil and target.edition ~= nil
+end
+
+-- Whetstone
 SMODS.Consumable {
     key = 'whetstone',
     set = 'Spectral',
@@ -97,6 +103,60 @@ SMODS.Consumable {
         local target = get_selected_target()
         if not target then return end
         target:set_edition(nil, true)
+    end
+}
+
+-- Entangled
+SMODS.Consumable {
+    key = 'entanglement',
+    set = 'Spectral',
+    atlas = 'spectrals',
+    pos = { x = 2, y = 0 },
+    config = { extra = { seal = 'strnjr_synch', sticker = "strnjr_synch_sticker" }, max_highlighted = 1 },
+    loc_vars = function(self, info_queue, card)
+        local regular_seal = G.P_SEALS[card.ability.extra.seal]
+        if regular_seal then
+            info_queue[#info_queue + 1] = regular_seal
+        end
+        if sticker_seal then
+            info_queue[#info_queue + 1] = sticker_seal
+        end 
+        return { vars = { card.ability.max_highlighted } }
+    end,
+    can_use = function(self, card)
+        return can_apply_seal_to_selected_target()
+    end,
+    use = function(self, card, area, copier)
+        local target = get_selected_target()
+        if not target then return end
+
+        G.E_MANAGER:add_event(Event({
+            trigger = 'after',
+            delay = 0.1,
+            func = function()
+                if target.area == G.jokers then
+                    target:set_seal(card.ability.extra.sticker, nil, true)
+                else
+                    target:set_seal(card.ability.extra.seal, nil, true)
+                end
+                return true
+            end
+        }))
+
+        G.E_MANAGER:add_event(Event({
+            trigger = 'after',
+            delay = 0.2,
+            func = function()
+                if G.hand then G.hand:unhighlight_all() end
+                if G.jokers then G.jokers:unhighlight_all() end
+                return true
+            end
+        }))
+    end,
+    draw = function(self, card, layer)
+        if (layer == 'card' or layer == 'both') and card.sprite_facing == 'front' then
+            card.children.center:draw_shader('booster', nil, card.ARGS.send_to_shader)
+        end
     end
 }
 

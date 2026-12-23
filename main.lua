@@ -7,7 +7,7 @@ SMODS.Atlas {
 
 SMODS.Atlas {
     key = 'seals',
-    path = 'infinity_seal.png',
+    path = 'seals.png',
     px = 71,
     py = 95
 }
